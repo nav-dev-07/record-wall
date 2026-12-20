@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The whole site is one self-contained page: public/record-wall.html
+  rewrites() {
+    return {
+      beforeFiles: [{ source: "/", destination: "/record-wall.html" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   experimental: {
     agentFeedback: true,
   },
